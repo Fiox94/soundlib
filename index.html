@@ -277,6 +277,7 @@
           <li data-i18n-html="f1_li2"></li>
           <li data-i18n-html="f1_li3"></li>
           <li data-i18n="f1_li4">UCS 카테고리로 자동 분류, 탭마다 다른 검색</li>
+          <li data-i18n="f1_li5">AI 검색 — "metal door slam" 같은 짧은 영어로, 이름에 없는 소리까지</li>
         </ul>
       </div>
       <figure class="shot"><img src="search.jpg" width="1600" height="255" loading="lazy" data-i18n-attr="alt:f1_alt" alt=""></figure>
@@ -290,6 +291,7 @@
         <ul>
           <li data-i18n="f2_li1">"이것보다 조금 더 무거운 것"을 이름 없이 찾기</li>
           <li data-i18n="f2_li2">여러 팩에 흩어진 같은 계열 소리 한눈에 보기</li>
+          <li data-i18n="f2_li3">AI 로 비슷한 소리 — 음색뿐 아니라 무슨 소리인지까지 가려서</li>
         </ul>
       </div>
       <figure class="shot"><img src="similar.jpg" width="1600" height="455" loading="lazy" data-i18n-attr="alt:f2_alt" alt=""></figure>
@@ -345,6 +347,7 @@
       <div>
         <h2 data-i18n="send_h">S 한 번이면 DAW 편집 커서로</h2>
         <p data-i18n="send_p">고른 소리를 REAPER의 편집 커서 자리에 바로 넣습니다. 파형에서 구간을 잡아 두면 그 구간만 갑니다. 끌어다 놓아도 되고, 안 되는 환경에서는 클립보드로 넘깁니다 — 조용히 실패하지 않습니다.</p>
+        <p data-i18n="send_p2">REAPER 연결은 설정에서 버튼 한 번으로 설치됩니다. 한 파일에 든 배리에이션을 아이템 하나의 테이크로 한꺼번에 보낼 수 있고, macOS 에서는 오디오 유닛 이펙트(FX 랙)를 걸어 들은 그대로 보냅니다.</p>
         <div class="daws"><span class="on">REAPER</span><span>Pro Tools</span><span data-i18n="daws_other">그 밖의 DAW 5종</span><span data-i18n="daws_clip">클립보드</span></div>
       </div>
     </div>
@@ -427,7 +430,7 @@
 // ── 배포 링크. 자리표만 채우면 버튼이 켜진다 ─────────────────────────────
 // 릴리스마다 고치는 곳은 여기 한 곳뿐이다. 설치 파일 이름에 버전이 없어서
 // 아래 링크는 늘 최신 릴리스를 받는다.
-const VERSION = '1.0.1'
+const VERSION = '1.1.0'
 const LINKS = {
   mac: 'https://github.com/Fiox94/soundlib/releases/latest/download/SoundLib-arm64.dmg',
   win: 'https://github.com/Fiox94/soundlib/releases/latest/download/SoundLib-Setup-x64.exe',
@@ -452,10 +455,12 @@ const I18N = {
     f1_li2: '<code>"metal hit"</code> — 붙어 있는 구문만',
     f1_li3: '<code>길이&lt;2</code> <code>bpm&gt;120</code> <code>채널=1</code> — 숫자 조건도 검색창에서',
     f1_li4: 'UCS 카테고리로 자동 분류, 탭마다 다른 검색',
+    f1_li5: 'AI 검색 — "metal door slam" 같은 짧은 영어로, 이름에 없는 소리까지 (모델은 처음 한 번 받고 그다음은 이 컴퓨터 안에서만)',
     f1_alt: '검색창에 clang 을 입력한 결과. 모루 타격 3개, 칼날 울림 1개, 검 부딪힘 2개가 나왔다.',
     f2_h: '하나를 고르면, 비슷한 소리 순서로',
     f2_p: '모든 파일에 소리 지문을 남겨 둡니다. 하나를 고르고 <b>비슷한 소리 찾기</b>를 누르면 이름이 달라도, 다른 팩에 들어 있어도 소리가 가까운 순서로 줄을 세웁니다. 유사도는 퍼센트로 같이 보여줍니다.',
     f2_li1: '"이것보다 조금 더 무거운 것"을 이름 없이 찾기', f2_li2: '여러 팩에 흩어진 같은 계열 소리 한눈에 보기',
+    f2_li3: 'AI 로 비슷한 소리 — 음색뿐 아니라 무슨 소리인지까지 가려서',
     f2_alt: 'Air Pass Wide Slow 와 비슷한 소리 결과. 유사 100%, 97%, 84% 순서로 공기 가르는 소리와 검 휘두르는 소리가 위에 온다.',
     f3_h: '들어서는 모르는 것을 숫자로',
     f3_p: '라이브러리를 한 번 분석해 두면 목록에서 바로 보입니다. 라우드니스로 줄을 세우고, 파일마다 무엇이 재어졌고 무엇이 추정인지 구분해서 보여줍니다.',
@@ -473,6 +478,7 @@ const I18N = {
     f5_alt: '중복 정리 창. 이름·크기가 같은 무리 2개는 체크되어 있고, 소리로 판단한 무리 2개는 체크가 비어 있다.',
     send_h: 'S 한 번이면 DAW 편집 커서로',
     send_p: '고른 소리를 REAPER의 편집 커서 자리에 바로 넣습니다. 파형에서 구간을 잡아 두면 그 구간만 갑니다. 끌어다 놓아도 되고, 안 되는 환경에서는 클립보드로 넘깁니다 — 조용히 실패하지 않습니다. 구간은 원본을 자르지 않고 참조로만 보내는 비파괴 방식이라, 타임라인에서 끝을 늘리면 잘렸던 앞뒤가 그대로 돌아옵니다.',
+    send_p2: 'REAPER 연결은 설정에서 버튼 한 번으로 설치됩니다. 한 파일에 든 배리에이션을 아이템 하나의 테이크로 한꺼번에 보낼 수 있고, macOS 에서는 오디오 유닛 이펙트(FX 랙)를 걸어 들은 그대로 보냅니다.',
     daws_other: '그 밖의 DAW 5종', daws_clip: '클립보드',
     key1: '목록 훑기', key2: '듣기 · 멈추기', key3: '별점', key4: 'DAW로 보내기', key5: '레이어 레시피', key6: '단축키 전체 보기',
     dl_sub: '7일 무료 체험. macOS와 Windows에서 씁니다.',
@@ -505,10 +511,12 @@ const I18N = {
     f1_li2: '<code>"metal hit"</code> — match an exact phrase',
     f1_li3: '<code>length&lt;2</code> <code>bpm&gt;120</code> <code>channels=1</code> — numeric filters right in the search bar',
     f1_li4: 'Auto-classified by UCS category, a different search per tab',
+    f1_li5: 'AI search — short English like "metal door slam" finds sounds even when the words aren\'t in the name (the model is downloaded once, then runs only on your computer)',
     f1_alt: 'Search results for "clang": 3 anvil hits, 1 blade ring-out, 2 sword clashes.',
     f2_h: 'Pick one, and similar sounds line up',
     f2_p: 'Every file gets an audio fingerprint. Pick one and hit <b>Find Similar</b> — files with a different name, even from a different pack, line up by how close they sound, each with a similarity percentage.',
     f2_li1: 'Find "a bit heavier than this one" with no name to search for', f2_li2: 'See the same family of sound scattered across packs, at a glance',
+    f2_li3: 'Similar sounds with AI — not just the timbre, but what the sound actually is',
     f2_alt: 'Similar-sound results for Air Pass Wide Slow: 100%, 97%, 84% similarity, whooshes and sword swings first.',
     f3_h: 'Numbers for what listening alone cannot tell you',
     f3_p: 'Analyze your library once and the numbers show up right in the list. Sort by loudness, and every file marks what was actually measured versus estimated.',
@@ -526,6 +534,7 @@ const I18N = {
     f5_alt: 'Duplicate-cleanup window: two matching-name-and-size groups pre-checked, two sound-alike groups left unchecked for review.',
     send_h: 'Press S, it lands at your DAW edit cursor',
     send_p: "Drops the sound you picked right at REAPER's edit cursor. Set a region in the waveform first and only that region goes across. Drag-and-drop works too, and where it can't, it falls back to the clipboard — it never fails silently. Regions are sent as a non-destructive reference to the original, never a trimmed copy — extend the clip's edge on the timeline and the trimmed parts come right back.",
+    send_p2: 'The REAPER connection installs with one button in settings. Send every variation in a file as takes of a single item, and on macOS audition through Audio Unit effects (FX Rack) and send exactly what you heard.',
     daws_other: '5 more DAWs', daws_clip: 'Clipboard',
     key1: 'Browse the list', key2: 'Play · Stop', key3: 'Rate', key4: 'Send to DAW', key5: 'Layer Recipe', key6: 'Show all shortcuts',
     dl_sub: '7-day free trial. Runs on macOS and Windows.',
@@ -558,10 +567,12 @@ const I18N = {
     f1_li2: '<code>"metal hit"</code> — 連続したフレーズのみ',
     f1_li3: '<code>length&lt;2</code> <code>bpm&gt;120</code> <code>channels=1</code> — 数値条件も検索欄で',
     f1_li4: 'UCSカテゴリで自動分類、タブごとに別の検索',
+    f1_li5: 'AI検索 — "metal door slam" のような短い英語で、名前にない音まで(モデルは最初に一度だけダウンロードし、以降はこのコンピュータ内だけで動作)',
     f1_alt: '検索欄に clang と入力した結果。アンビル打撃3件、ブレードの余韻1件、剣の激突2件。',
     f2_h: '1つ選べば、似た音の順に並びます',
     f2_p: 'すべてのファイルに音の指紋を記録します。1つ選んで<b>似た音を探す</b>を押すと、名前が違っても、別のパックに入っていても、音が近い順に並びます。類似度はパーセントでも表示されます。',
     f2_li1: '「これより少し重い音」を名前なしで探す', f2_li2: '複数のパックに散らばった同系統の音を一目で見る',
+    f2_li3: 'AIで似た音 — 音色だけでなく、何の音かまで見分けて',
     f2_alt: 'Air Pass Wide Slow に似た音の結果。類似度100%、97%、84%の順に風切り音と剣を振る音が上位に来る。',
     f3_h: '聴くだけでは分からないことを数値で',
     f3_p: 'ライブラリを一度分析しておけば、リストにそのまま表示されます。ラウドネスで並べ替えでき、各ファイルが実測値か推定値かも区別して表示します。',
@@ -579,6 +590,7 @@ const I18N = {
     f5_alt: '重複整理画面。名前・サイズが同じ2グループは選択済み、音判定の2グループは未選択で確認待ち。',
     send_h: 'Sを一度押せばDAWの編集カーソルへ',
     send_p: '選んだ音をREAPERの編集カーソル位置にそのまま挿入します。波形で範囲を選んでおけば、その範囲だけが送られます。ドラッグ&ドロップにも対応し、それができない環境ではクリップボードにフォールバックします — 黙って失敗することはありません。区間は元ファイルを切り出さず参照として送る非破壊方式のため、タイムラインで端を伸ばせば切り詰められていた前後がそのまま戻ります。',
+    send_p2: 'REAPER連携は設定のボタン一つでインストールできます。1つのファイルに入ったバリエーションを1つのアイテムのテイクとしてまとめて送れ、macOSではオーディオユニットのエフェクト(FXラック)をかけて、聴いたとおりに送ります。',
     daws_other: '他5種のDAW', daws_clip: 'クリップボード',
     key1: '一覧を見る', key2: '再生 · 停止', key3: '評価', key4: 'DAWへ送信', key5: 'レイヤーレシピ', key6: 'ショートカット一覧',
     dl_sub: '7日間無料体験。macOSとWindowsに対応。',
@@ -611,10 +623,12 @@ const I18N = {
     f1_li2: '<code>"metal hit"</code> — 只匹配完整短语',
     f1_li3: '<code>length&lt;2</code> <code>bpm&gt;120</code> <code>channels=1</code> — 数值条件也能直接写在搜索框里',
     f1_li4: '按 UCS 分类自动归类，每个标签页可单独搜索',
+    f1_li5: 'AI 搜索 — 用 "metal door slam" 这样的简短英文，连名字里没有的声音也能找到(模型只需下载一次，之后只在本机运行)',
     f1_alt: '搜索框输入 clang 的结果：3 个铁砧撞击、1 个金属余音、2 个刀剑碰撞。',
     f2_h: '选中一个，相似的声音自动排开',
     f2_p: '每个文件都会留下声音指纹。选中一个并点击<b>查找相似声音</b>，即使文件名不同、来自不同的音效包，也会按声音的接近程度排列，并显示相似度百分比。',
     f2_li1: '不知道名字也能找到"比这个再重一点"的声音', f2_li2: '一眼看清分散在各个音效包里的同类声音',
+    f2_li3: '用 AI 找相似声音 — 不只看音色，还能分辨是什么声音',
     f2_alt: '与 Air Pass Wide Slow 相似的结果：相似度 100%、97%、84%，气流声和挥剑声排在最前面。',
     f3_h: '把听不出来的东西变成数字',
     f3_p: '给库做一次分析，数值就会直接显示在列表里。可以按响度排序，每个文件也会标明数值是实测还是估计。',
@@ -632,6 +646,7 @@ const I18N = {
     f5_alt: '整理重复项窗口：两个"名称·大小相同"的分组已勾选，两个"仅声音相似"的分组留空待人工确认。',
     send_h: '按一下 S，直达 DAW 编辑光标',
     send_p: '把选中的声音直接放到 REAPER 编辑光标所在的位置。先在波形上选好一段，就只发送那一段。也支持拖放，在不支持的环境下会回退到剪贴板——不会悄无声息地失败。区间以引用原文件的无损方式发送，不会裁剪出新文件——在时间线上拖长片段边缘，被裁掉的前后部分会原样恢复。',
+    send_p2: '在设置里点一下按钮即可安装 REAPER 连接。可以把一个文件里的多个变体一次性作为同一个项目的多个条次发送；在 macOS 上还能挂上 Audio Unit 效果(FX 机架)，按所听到的原样发送。',
     daws_other: '另外 5 种 DAW', daws_clip: '剪贴板',
     key1: '浏览列表', key2: '播放 · 停止', key3: '评分', key4: '发送到 DAW', key5: '分层配方', key6: '查看全部快捷键',
     dl_sub: '免费试用 7 天。支持 macOS 和 Windows。',
